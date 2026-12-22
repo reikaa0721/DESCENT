@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030508">
+<title>DESCENT — 降临</title>
+<meta name="description" content="太平洋上空，人类与未知文明的第一次接触。15 秒原创程序化科幻短片。">
+<meta property="og:image" content="/poster.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030508;color:#eef4f5;font:13px Arial,'Microsoft YaHei',sans-serif}main{height:100vh;height:100dvh;isolation:isolate;overflow:hidden;position:relative;display:grid;place-items:center}
+video,#cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}video{background:black}
+#cover{background:linear-gradient(180deg,rgba(1,7,13,.37),transparent 27%,transparent 54%,rgba(1,6,12,.56) 79%,#020608 100%),url('/poster.jpg') center center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:end;padding:0 5vw max(6vh,26px);gap:3vh;text-align:center}
+h1{font-weight:300;font-size:clamp(28px,3.65vw,70px);letter-spacing:.48em;padding-left:.48em;margin:0;line-height:1.1;text-shadow:0 2px 36px #051523}
+.small{font-size:11px;letter-spacing:.25em}header,footer{position:absolute;left:4vw;right:4vw;display:flex;align-items:center;justify-content:space-between}header{top:max(4vh,20px);text-shadow:0 1px 9px #000}footer{bottom:max(4vh,20px);color:#bbccd3}select{border:1px solid #ffffff66;border-radius:3px;background:#07101688;color:#f4f8fb;padding:6px;font:12px Arial;cursor:pointer}option{color:white;background:#18232b}button,a{color:inherit;text-decoration:none;cursor:pointer;font:inherit}button{border:1px solid #c5d7de99;border-radius:34px;display:flex;align-items:center;gap:12px;padding:14px 26px;letter-spacing:.26em;background:#03090f47;backdrop-filter:blur(12px);transition:.3s}button:hover,button:focus-visible{background:#eaf5ff;color:#051c27}a:hover{text-decoration:underline}#cover[hidden]{display:none}svg{width:13px;fill:currentColor}
+@media(max-aspect-ratio:1/1){#cover{background-size:cover,auto 58%;background-position:center,center 19%;background-color:#050a10;padding-bottom:17vh}header,footer{left:6vw;right:6vw}.small{font-size:10px;letter-spacing:.17em}}
+@media(max-height:480px){#cover{gap:12px;padding-bottom:20px}button{padding:10px 16px}}
+</style>
+</head>
+<body>
+<main>
+<video id="film" preload="none" playsinline poster="/poster.jpg" src="/DESCENT.mp4" aria-label="降临，科幻概念短片"></video>
+<section id="cover">
+<header class="small"><span>降 临</span><span>00:15 &nbsp; <select aria-label="播放清晰度" id="quality"><option value="/HD.mp4">1080p</option><option value="/DESCENT.mp4">4K UHD</option></select></span></header>
+<h1>DESCENT</h1>
+<button id="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0v14l11-7z"/></svg><span>播放短片</span></button>
+<footer class="small"><span>60 FPS &nbsp; · &nbsp; STEREO</span><a href="/DESCENT.mp4" download>下载 4K ↓</a></footer>
+</section>
+</main>
+<script>
+const film=document.getElementById('film'), cover=document.getElementById('cover'), play=document.getElementById('play');
+const quality=document.getElementById('quality');
+if(window.innerWidth>=1920)quality.value='/DESCENT.mp4';
+play.onclick=async()=>{if(film.getAttribute('src')!==quality.value)film.src=quality.value;film.controls=true;cover.hidden=true;try{film.currentTime=0;await film.play()}catch{cover.hidden=false;play.lastElementChild.textContent='重试播放'}};
+film.onended=()=>{film.controls=false;cover.hidden=false;play.lastElementChild.textContent='再次播放'};
+</script>
+</body></html>
